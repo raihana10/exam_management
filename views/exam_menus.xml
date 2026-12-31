@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <menuitem id="menu_exam_root" name="Gestion des examens" sequence="50"
+              web_icon="exam_management,static/description/icon.png"/>
+    <menuitem id="menu_exam_planning" name="Planification" parent="menu_exam_root" sequence="5"
+              groups="exam_management.group_exam_manager"/>
+    <menuitem id="menu_exam_session" name="Sessions" parent="menu_exam_planning"
+              action="exam_session_action" sequence="10"
+              groups="exam_management.group_exam_manager"/>
+    <menuitem id="menu_exam_exam" name="Examens" parent="menu_exam_planning"
+              action="exam_exam_action" sequence="20"
+              groups="exam_management.group_exam_manager"/>
+    <menuitem id="menu_exam_assignment" name="Planning global" parent="menu_exam_planning"
+              action="exam_assignment_action" sequence="30"
+              groups="exam_management.group_exam_manager"/>
+    <menuitem id="menu_exam_availability" name="Disponibilités" parent="menu_exam_planning"
+              action="exam_availability_action" sequence="40"
+              groups="exam_management.group_exam_manager"/>
+    <menuitem id="menu_exam_room" name="Salles" parent="menu_exam_root"
+              action="exam_room_action" sequence="10"
+              groups="exam_management.group_exam_manager"/>
+    <menuitem id="menu_exam_supervisor" name="Intervenants" parent="menu_exam_root"
+              action="exam_supervisor_action" sequence="20"
+              groups="exam_management.group_exam_manager"/>
+    <menuitem id="menu_exam_notification" name="Notifications" parent="menu_exam_root"
+              action="exam_notification_action" sequence="30"
+              groups="exam_management.group_exam_manager"/>
+    <menuitem id="menu_exam_mine" name="Mon espace" parent="menu_exam_root" sequence="40"/>
+    <menuitem id="menu_exam_my_assignment" name="Mes surveillances" parent="menu_exam_mine"
+              action="exam_my_assignment_action" sequence="10"/>
+    <menuitem id="menu_exam_my_file" name="Ma fiche" parent="menu_exam_mine"
+              action="exam_my_supervisor_action" sequence="20"/>
+    <menuitem id="menu_exam_config" name="Configuration" parent="menu_exam_root" sequence="90"
+              groups="exam_management.group_exam_manager"/>
+    <menuitem id="menu_exam_program" name="Filières" parent="menu_exam_config"
+              action="exam_program_action" sequence="10"
+              groups="exam_management.group_exam_manager"/>
+    <menuitem id="menu_exam_group" name="Groupes" parent="menu_exam_config"
+              action="exam_group_action" sequence="20"
+              groups="exam_management.group_exam_manager"/>
+    <menuitem id="menu_exam_subject" name="Matières" parent="menu_exam_config"
+              action="exam_subject_action" sequence="30"
+              groups="exam_management.group_exam_manager"/>
+    <menuitem id="menu_exam_example" name="Charger un exemple" parent="menu_exam_config"
+              action="exam_example_action" sequence="90"
+              groups="exam_management.group_exam_manager"/>
+</odoo>

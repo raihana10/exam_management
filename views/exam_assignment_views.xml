@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="exam_assignment_view_list" model="ir.ui.view">
+        <field name="name">exam.assignment.view.list</field>
+        <field name="model">exam.assignment</field>
+        <field name="arch" type="xml">
+            <list string="Planning" create="0" edit="0" delete="0">
+                <field name="date_start" string="Début"/>
+                <field name="date_end" string="Fin"/>
+                <field name="exam_id"/>
+                <field name="room_id"/>
+                <field name="student_count"/>
+                <field name="supervisor_ids" widget="many2many_tags" groups="exam_management.group_exam_manager"/>
+                <field name="session_id" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="exam_assignment_view_form" model="ir.ui.view">
+        <field name="name">exam.assignment.view.form</field>
+        <field name="model">exam.assignment</field>
+        <field name="arch" type="xml">
+            <form string="Surveillance" create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="exam_id"/>
+                            <field name="session_id"/>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                        </group>
+                        <group>
+                            <field name="room_id"/>
+                            <field name="student_count"/>
+                            <field name="supervisor_ids" widget="many2many_tags" groups="exam_management.group_exam_manager"/>
+                        </group>
+                    </group>
+                    <group string="Consignes">
+                        <field name="instructions" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="exam_assignment_view_calendar" model="ir.ui.view">
+        <field name="name">exam.assignment.view.calendar</field>
+        <field name="model">exam.assignment</field>
+        <field name="arch" type="xml">
+            <calendar string="Planning" date_start="date_start" date_stop="date_end" color="room_id" mode="week" create="0" edit="0" delete="0" quick_create="0">
+                <field name="room_id" filters="1"/>
+                <field name="student_count"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="exam_assignment_view_search" model="ir.ui.view">
+        <field name="name">exam.assignment.view.search</field>
+        <field name="model">exam.assignment</field>
+        <field name="arch" type="xml">
+            <search string="Rechercher">
+                <field name="exam_id"/>
+                <field name="room_id"/>
+                <field name="supervisor_ids" groups="exam_management.group_exam_manager"/>
+                <field name="session_id"/>
+                <filter name="filter_date" string="Date" date="date_start"/>
+                <group>
+                    <filter name="group_day" string="Jour" context="{'group_by': 'date_start:day'}"/>
+                    <filter name="group_room" string="Salle" context="{'group_by': 'room_id'}"/>
+                    <filter name="group_exam" string="Examen" context="{'group_by': 'exam_id'}"/>
+                    <filter name="group_supervisor" string="Surveillant" context="{'group_by': 'supervisor_ids'}" groups="exam_management.group_exam_manager"/>
+                    <filter name="group_session" string="Session" context="{'group_by': 'session_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="exam_assignment_action" model="ir.actions.act_window">
+        <field name="name">Planning global</field>
+        <field name="res_model">exam.assignment</field>
+        <field name="view_mode">list,calendar,form</field>
+    </record>
+
+    <record id="exam_my_assignment_action" model="ir.actions.act_window">
+        <field name="name">Mes surveillances</field>
+        <field name="res_model">exam.assignment</field>
+        <field name="view_mode">calendar,list,form</field>
+        <field name="domain">[('supervisor_ids.user_id', '=', uid), ('session_id.state', '=', 'published')]</field>
+    </record>
+</odoo>

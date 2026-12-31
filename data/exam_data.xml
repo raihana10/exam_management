@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Contenu de l'e-mail individuel -->
+    <template id="mail_supervisor_planning">
+        <div style="font-family: Arial, sans-serif; font-size: 14px; color: #222222;">
+            <p>Bonjour <t t-out="supervisor.name"/>,</p>
+            <p t-if="is_update">
+                Votre planning de surveillance pour la session
+                <strong t-out="session.name"/> a été modifié. Voici la version à jour,
+                qui remplace la précédente.
+            </p>
+            <p t-else="">
+                Voici les examens que vous surveillez pour la session
+                <strong t-out="session.name"/>.
+            </p>
+            <p t-if="not lines">
+                Vous n'avez plus aucune surveillance dans cette session.
+            </p>
+            <table t-if="lines" border="1" cellpadding="6" cellspacing="0"
+                   style="border-collapse: collapse; border-color: #cccccc; width: 100%;">
+                <tr style="background-color: #1f5f8b; color: #ffffff;">
+                    <th align="left">Date</th>
+                    <th align="left">Horaire</th>
+                    <th align="left">Épreuve</th>
+                    <th align="left">Salle</th>
+                    <th align="left">Consignes</th>
+                </tr>
+                <tr t-foreach="lines" t-as="line">
+                    <td t-out="line['day']"/>
+                    <td t-out="line['hours']"/>
+                    <td t-out="line['exam']"/>
+                    <td t-out="line['room']"/>
+                    <td t-out="line['instructions']"/>
+                </tr>
+            </table>
+            <p>Votre planning individuel est joint à ce message au format PDF.</p>
+            <p t-if="link">
+                <a t-att-href="link">Consulter mes surveillances dans Odoo</a>
+            </p>
+            <p>Le service des examens</p>
+        </div>
+    </template>
+
+    <!-- Tâche planifiée : prévient les intervenants après une modification -->
+    <record id="ir_cron_notify_pending" model="ir.cron">
+        <field name="name">Examens : envoyer les mises à jour de planning</field>
+        <field name="model_id" ref="model_exam_session"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_notify_pending()</field>
+        <field name="interval_number">10</field>
+        <field name="interval_type">minutes</field>
+    </record>
+</odoo>

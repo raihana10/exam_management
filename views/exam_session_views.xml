@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="exam_session_view_list" model="ir.ui.view">
+        <field name="name">exam.session.view.list</field>
+        <field name="model">exam.session</field>
+        <field name="arch" type="xml">
+            <list string="Sessions">
+                <field name="name"/>
+                <field name="semester"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="exam_count"/>
+                <field name="state" widget="badge" decoration-info="state == 'validated'" decoration-success="state == 'published'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="exam_session_view_form" model="ir.ui.view">
+        <field name="name">exam.session.view.form</field>
+        <field name="model">exam.session</field>
+        <field name="arch" type="xml">
+            <form string="Session">
+                <header>
+                    <button name="action_propose_missing" type="object" string="Proposer les affectations" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_propose_all" type="object" string="Tout recalculer" invisible="state != 'draft'" confirm="Toutes les affectations de cette session seront remplacées. Continuer ?"/>
+                    <button name="action_check" type="object" string="Contrôler"/>
+                    <button name="action_validate" type="object" string="Valider" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_publish" type="object" string="Diffuser" class="btn-primary" invisible="state != 'validated'" confirm="Chaque surveillant recevra son planning par e-mail. Continuer ?"/>
+                    <button name="action_notify_pending" type="object" string="Envoyer les mises à jour" class="btn-primary" invisible="state != 'published' or not pending_supervisor_ids"/>
+                    <button name="action_reset_draft" type="object" string="Remettre en préparation" invisible="state == 'draft'"/>
+                    <button name="%(exam_management.action_report_session_planning)d" type="action" string="Imprimer le planning"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div name="button_box" class="oe_button_box">
+                        <button name="action_open_exams" type="object" class="oe_stat_button" icon="calendar_today">
+                            <field name="exam_count" widget="statinfo" string="Examens"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="semester"/>
+                            <field name="user_id"/>
+                        </group>
+                        <group>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="pending_supervisor_ids" widget="many2many_tags" readonly="1" invisible="not pending_supervisor_ids"/>
+                        </group>
+                    </group>
+                    <group string="Résultat de l'affectation automatique" invisible="not proposal_report">
+                        <field name="proposal_report" nolabel="1" colspan="2"/>
+                    </group>
+                    <notebook>
+                        <page string="Créneaux" name="slots">
+                            <group>
+                                <group>
+                                    <field name="morning_start" widget="float_time"/>
+                                    <field name="afternoon_start" widget="float_time"/>
+                                    <field name="slot_duration" widget="float_time"/>
+                                </group>
+                                <group>
+                                    <button name="action_generate_slots" type="object" string="Générer les créneaux" invisible="state != 'draft'"/>
+                                </group>
+                            </group>
+                            <field name="slot_ids">
+                                <list editable="bottom">
+                                    <field name="date_start"/>
+                                    <field name="date_end"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Règles" name="rules">
+                            <group>
+                                <group>
+                                    <field name="min_supervisors"/>
+                                    <field name="max_supervisors"/>
+                                </group>
+                                <group>
+                                    <field name="rest_minutes"/>
+                                    <field name="exclude_responsible"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Notifications" name="notifications">
+                            <field name="notification_ids" readonly="1">
+                                <list>
+                                    <field name="send_date"/>
+                                    <field name="supervisor_id"/>
+                                    <field name="notification_type"/>
+                                    <field name="status" widget="badge" decoration-success="status == 'sent'" decoration-danger="status == 'failed'"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="exam_session_action" model="ir.actions.act_window">
+        <field name="name">Sessions</field>
+        <field name="res_model">exam.session</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menu qui crée le jeu d'exemple -->
+    <record id="exam_example_action" model="ir.actions.server">
+        <field name="name">Charger un exemple</field>
+        <field name="model_id" ref="model_exam_session"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_load_example()</field>
+    </record>
+</odoo>

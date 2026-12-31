@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="exam_supervisor_view_list" model="ir.ui.view">
+        <field name="name">exam.supervisor.list</field>
+        <field name="model">exam.supervisor</field>
+        <field name="arch" type="xml">
+            <list string="Intervenants">
+                <field name="matricule"/>
+                <field name="name"/>
+                <field name="supervisor_type"/>
+                <field name="department"/>
+                <field name="email"/>
+                <field name="max_per_day"/>
+                <field name="assignment_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="exam_supervisor_view_form" model="ir.ui.view">
+        <field name="name">exam.supervisor.form</field>
+        <field name="model">exam.supervisor</field>
+        <field name="arch" type="xml">
+            <form string="Intervenant">
+                <field name="can_edit" invisible="1"/>
+                <group>
+                    <group string="Identité">
+                        <field name="last_name" readonly="not can_edit"/>
+                        <field name="first_name" readonly="not can_edit"/>
+                        <field name="matricule" readonly="not can_edit"/>
+                        <field name="email" widget="email" readonly="not can_edit"/>
+                        <field name="user_id" readonly="not can_edit"/>
+                    </group>
+                    <group string="Affectation">
+                        <field name="supervisor_type" readonly="not can_edit"/>
+                        <field name="department" readonly="not can_edit"/>
+                        <field name="max_per_day" readonly="not can_edit"/>
+                        <field name="max_per_session" readonly="not can_edit"/>
+                        <field name="active" widget="boolean_toggle" readonly="not can_edit"/>
+                    </group>
+                </group>
+                <notebook>
+                    <page string="Indisponibilités" name="unavailabilities">
+                        <field name="unavailability_ids">
+                            <list editable="bottom">
+                                <field name="date_start"/>
+                                <field name="date_end"/>
+                                <field name="reason"/>
+                            </list>
+                        </field>
+                    </page>
+                    <page string="Historique des surveillances" name="assignments">
+                        <field name="assignment_ids" readonly="1">
+                            <list>
+                                <field name="date_start"/>
+                                <field name="date_end"/>
+                                <field name="exam_id"/>
+                                <field name="room_id"/>
+                            </list>
+                        </field>
+                    </page>
+                </notebook>
+            </form>
+        </field>
+    </record>
+
+    <record id="exam_supervisor_view_search" model="ir.ui.view">
+        <field name="name">exam.supervisor.search</field>
+        <field name="model">exam.supervisor</field>
+        <field name="arch" type="xml">
+            <search string="Rechercher un intervenant">
+                <field name="name"/>
+                <field name="matricule"/>
+                <field name="department"/>
+                <filter name="permanent" string="Permanents" domain="[('supervisor_type', '=', 'permanent')]"/>
+                <filter name="temporary" string="Vacataires" domain="[('supervisor_type', '=', 'temporary')]"/>
+                <separator/>
+                <filter name="inactive" string="Inactifs" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_type" string="Type" context="{'group_by': 'supervisor_type'}"/>
+                    <filter name="group_department" string="Département" context="{'group_by': 'department'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="exam_supervisor_action" model="ir.actions.act_window">
+        <field name="name">Intervenants</field>
+        <field name="res_model">exam.supervisor</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Chaque intervenant y trouve sa fiche et peut imprimer son planning -->
+    <record id="exam_my_supervisor_action" model="ir.actions.act_window">
+        <field name="name">Ma fiche</field>
+        <field name="res_model">exam.supervisor</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('user_id', '=', uid)]</field>
+    </record>
+</odoo>

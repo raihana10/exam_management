@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="paperformat_exam_landscape" model="report.paperformat">
+        <field name="name">Planning des examens (A4 paysage)</field>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">35</field>
+        <field name="margin_bottom">20</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+        <field name="header_spacing">30</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_session_planning" model="ir.actions.report">
+        <field name="name">Planning général</field>
+        <field name="model">exam.session</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">exam_management.report_session_planning</field>
+        <field name="print_report_name">'Planning - %s' % object.name</field>
+        <field name="paperformat_id" ref="paperformat_exam_landscape"/>
+        <field name="binding_model_id" ref="model_exam_session"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_supervisor_planning" model="ir.actions.report">
+        <field name="name">Planning individuel</field>
+        <field name="model">exam.supervisor</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">exam_management.report_supervisor_planning</field>
+        <field name="print_report_name">'Planning - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_exam_supervisor"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

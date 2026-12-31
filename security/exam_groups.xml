@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="privilege_exam" model="res.groups.privilege">
+        <field name="name">Gestion des examens</field>
+        <field name="category_id" ref="base.module_category_services"/>
+    </record>
+
+    <record id="group_exam_manager" model="res.groups">
+        <field name="name">Responsable des examens</field>
+        <field name="privilege_id" ref="privilege_exam"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <!-- L'administrateur devient responsable automatiquement -->
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+</odoo>

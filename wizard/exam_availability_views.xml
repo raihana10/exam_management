@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="exam_availability_view_form" model="ir.ui.view">
+        <field name="name">exam.availability.view.form</field>
+        <field name="model">exam.availability</field>
+        <field name="arch" type="xml">
+            <form string="Disponibilités">
+                <group>
+                    <group>
+                        <field name="session_id"/>
+                        <field name="slot_id"/>
+                        <field name="min_capacity"/>
+                    </group>
+                    <group>
+                        <field name="date_start"/>
+                        <field name="date_end"/>
+                    </group>
+                </group>
+                <notebook>
+                    <page string="Salles libres" name="rooms">
+                        <field name="room_ids">
+                            <list>
+                                <field name="code"/>
+                                <field name="name"/>
+                                <field name="room_type"/>
+                                <field name="capacity"/>
+                            </list>
+                        </field>
+                    </page>
+                    <page string="Intervenants libres" name="supervisors">
+                        <field name="supervisor_ids">
+                            <list>
+                                <field name="matricule"/>
+                                <field name="name"/>
+                                <field name="supervisor_type"/>
+                            </list>
+                        </field>
+                    </page>
+                </notebook>
+                <footer>
+                    <button string="Fermer" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="exam_availability_action" model="ir.actions.act_window">
+        <field name="name">Disponibilités</field>
+        <field name="res_model">exam.availability</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

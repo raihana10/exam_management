@@ -1,0 +1,26 @@
+id,name,model_id,group_id/id,operation,domain
+access_exam_room_user,Salles : lecture pour les utilisateurs,exam.room,base.group_user,r,
+access_exam_room_manager,Salles : tous les droits pour le responsable,exam.room,exam_management.group_exam_manager,crud,
+access_exam_room_unavailability_user,Indisponibilités : lecture pour les utilisateurs,exam.room.unavailability,base.group_user,r,
+access_exam_room_unavailability_manager,Indisponibilités : tous les droits pour le responsable,exam.room.unavailability,exam_management.group_exam_manager,crud,
+access_exam_supervisor_own,Intervenants : chacun accède à sa propre fiche,exam.supervisor,base.group_user,ru,"[('user_id', '=', user.id)]"
+access_exam_supervisor_manager,Intervenants : tous les droits pour le responsable,exam.supervisor,exam_management.group_exam_manager,crud,
+access_exam_supervisor_unavailability_own,Indisponibilités : chacun gère les siennes,exam.supervisor.unavailability,base.group_user,crud,"[('supervisor_id.user_id', '=', user.id)]"
+access_exam_supervisor_unavailability_manager,Indisponibilités intervenants : tous les droits pour le responsable,exam.supervisor.unavailability,exam_management.group_exam_manager,crud,
+access_exam_program_user,Filières : lecture,exam.program,base.group_user,r,
+access_exam_program_manager,Filières : responsable,exam.program,exam_management.group_exam_manager,crud,
+access_exam_group_user,Groupes : lecture,exam.group,base.group_user,r,
+access_exam_group_manager,Groupes : responsable,exam.group,exam_management.group_exam_manager,crud,
+access_exam_subject_user,Matières : lecture,exam.subject,base.group_user,r,
+access_exam_subject_manager,Matières : responsable,exam.subject,exam_management.group_exam_manager,crud,
+access_exam_session_user,Sessions : lecture une fois diffusées,exam.session,base.group_user,r,"[('state', '=', 'published')]"
+access_exam_session_manager,Sessions : responsable,exam.session,exam_management.group_exam_manager,crud,
+access_exam_slot_user,Créneaux : lecture une fois diffusés,exam.slot,base.group_user,r,"[('session_id.state', '=', 'published')]"
+access_exam_slot_manager,Créneaux : responsable,exam.slot,exam_management.group_exam_manager,crud,
+access_exam_exam_own,Examens : ceux que je surveille une fois diffusés,exam.exam,base.group_user,r,"[('session_id.state', '=', 'published'), ('assignment_ids.supervisor_ids.user_id', '=', user.id)]"
+access_exam_exam_manager,Examens : responsable,exam.exam,exam_management.group_exam_manager,crud,
+access_exam_assignment_own,Surveillances : les miennes une fois diffusées,exam.assignment,base.group_user,r,"[('session_id.state', '=', 'published'), ('supervisor_ids.user_id', '=', user.id)]"
+access_exam_assignment_manager,Surveillances : responsable,exam.assignment,exam_management.group_exam_manager,crud,
+access_exam_notification_own,Notifications : les miennes,exam.notification,base.group_user,r,"[('supervisor_id.user_id', '=', user.id)]"
+access_exam_notification_manager,Notifications : responsable,exam.notification,exam_management.group_exam_manager,crud,
+access_exam_availability_manager,Recherche de disponibilités : responsable,exam.availability,exam_management.group_exam_manager,crud,
